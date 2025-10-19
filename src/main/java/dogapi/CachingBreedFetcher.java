@@ -1,7 +1,6 @@
 package dogapi;
 
 import java.util.*;
-
 /**
  * This BreedFetcher caches fetch request results to improve performance and
  * lessen the load on the underlying data source. An implementation of BreedFetcher
@@ -23,7 +22,7 @@ public class CachingBreedFetcher implements BreedFetcher {
     }
 
     @Override
-    public List<String> getSubBreeds(String breed) {
+    public List<String> getSubBreeds(String breed) throws BreedNotFoundException{
         if (cache.containsKey(breed)) {
             return cache.get(breed);
         }
@@ -35,7 +34,7 @@ public class CachingBreedFetcher implements BreedFetcher {
                 return subBreeds;
             }
             catch (BreedNotFoundException e) {
-                throw e;
+                throw new BreedNotFoundException(breed);
             }
         }
     }
